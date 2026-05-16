@@ -1,0 +1,374 @@
+{
+  "graph_file": "cpart_2511_graph.json",
+  "task_name": "face_classification_for_cad_features",
+  "label_vocab": {
+    "background": 0,
+    "hole": 1,
+    "fillet": 2,
+    "chamfer": 3
+  },
+  "generator": "smart_auto_annotation_v2",
+  "generator_note": "纯图几何规则自动标注；优先利用 surface_type / area / wire_count / inner_wire_count / adjacency_degree / sample_normal / 邻域关系 / edge_attr 共享边长度、法向角、线边比例、圆边半径和曲线类型做 hole, fillet, chamfer 识别。",
+  "label_count_summary": {
+    "background": 3,
+    "fillet": 1,
+    "hole": 1
+  },
+  "faces": [
+    {
+      "face_id": 0,
+      "surface_type": "Cylinder",
+      "surface_params_raw": {
+        "radius": 42.273745028042,
+        "axis_geometry_direction": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "axis_direction": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "area": 64443.606234424115,
+      "boundary_length": 1016.4705025023754,
+      "wire_count": 1,
+      "inner_wire_count": 0,
+      "unique_edge_count": 3,
+      "unique_vertex_count": 2,
+      "adjacency_degree": 2,
+      "sample_point": [
+        123.00168860689101,
+        -5.177040653656297e-15,
+        -42.273745028042
+      ],
+      "sample_normal": [
+        0.0,
+        -1.2246467991473532e-16,
+        -1.0
+      ],
+      "neighbor_surface_counter": {
+        "Cone": 1,
+        "Plane": 1
+      },
+      "line_link_count": 0.0,
+      "circle_link_count": 2.0,
+      "line_dominant_link_count": 0,
+      "circle_dominant_link_count": 2,
+      "orthogonal_edge_link_count": 1,
+      "diagonal_edge_link_count": 1,
+      "mean_edge_normal_angle": 67.5,
+      "mean_shared_edge_length_rel": 0.976514,
+      "mean_circle_radius": 42.273745,
+      "area_rel_mean": 4.02053,
+      "area_rel_median": 12.515781,
+      "area_rel_to_largest_neighbor": 11.530137,
+      "mean_neighbor_angle": 67.5,
+      "min_neighbor_angle": 45.0,
+      "max_neighbor_angle": 90.0,
+      "label_name": "background",
+      "feature_instance_id": -1,
+      "auto_label_name": "background",
+      "auto_score": 5.0,
+      "auto_reasons": [
+        "圆柱面",
+        "邻接面数量>=2",
+        "邻居中有平面",
+        "邻接关系里出现圆边",
+        "共享边由圆边主导，像孔侧壁两端",
+        "面积相对整体过大，像外轮廓",
+        "修正：hole 强约束未通过"
+      ],
+      "all_scores": {
+        "hole": 5.0,
+        "fillet": 4.5,
+        "chamfer": 0.0
+      },
+      "note": "auto_seed"
+    },
+    {
+      "face_id": 1,
+      "surface_type": "Cone",
+      "surface_params_raw": {
+        "ref_radius": 42.273745028042,
+        "semi_angle": 0.785398163397,
+        "axis_geometry_direction": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "axis_direction": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "area": 622.4756688351029,
+      "boundary_length": 525.3857246177888,
+      "wire_count": 1,
+      "inner_wire_count": 0,
+      "unique_edge_count": 3,
+      "unique_vertex_count": 2,
+      "adjacency_degree": 2,
+      "sample_point": [
+        0.8454749005610002,
+        -5.0734998405832444e-15,
+        -41.42827012748176
+      ],
+      "sample_normal": [
+        -0.7071067811862305,
+        -8.659560562358814e-17,
+        -0.7071067811868645
+      ],
+      "neighbor_surface_counter": {
+        "Cylinder": 1,
+        "Plane": 1
+      },
+      "line_link_count": 0.0,
+      "circle_link_count": 2.0,
+      "line_dominant_link_count": 0,
+      "circle_dominant_link_count": 2,
+      "orthogonal_edge_link_count": 0,
+      "diagonal_edge_link_count": 2,
+      "mean_edge_normal_angle": 45.0,
+      "mean_shared_edge_length_rel": 0.956984,
+      "mean_circle_radius": 41.42827,
+      "area_rel_mean": 0.038835,
+      "area_rel_median": 0.120893,
+      "area_rel_to_largest_neighbor": 0.009659,
+      "mean_neighbor_angle": 45.0,
+      "min_neighbor_angle": 45.0,
+      "max_neighbor_angle": 45.0,
+      "label_name": "fillet",
+      "feature_instance_id": 0,
+      "auto_label_name": "fillet",
+      "auto_score": 8.0,
+      "auto_reasons": [
+        "圆锥面，可能是过渡倒圆",
+        "只有一个外环",
+        "没有内环",
+        "邻接度处于小过渡面常见范围",
+        "至少连接两个更大的邻面",
+        "面积明显偏小",
+        "与邻居法向夹角像过渡面"
+      ],
+      "all_scores": {
+        "hole": 6.0,
+        "fillet": 8.0,
+        "chamfer": 0.0
+      },
+      "note": "auto_seed"
+    },
+    {
+      "face_id": 2,
+      "surface_type": "Plane",
+      "surface_params_raw": {
+        "plane_geometry_normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "plane_normal": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "area": 5589.144748317275,
+      "boundary_length": 283.3736278744374,
+      "wire_count": 2,
+      "inner_wire_count": 1,
+      "unique_edge_count": 2,
+      "unique_vertex_count": 2,
+      "adjacency_degree": 2,
+      "sample_point": [
+        244.31242741266,
+        0.0,
+        0.0
+      ],
+      "sample_normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "neighbor_surface_counter": {
+        "Cylinder": 2
+      },
+      "line_link_count": 0.0,
+      "circle_link_count": 2.0,
+      "line_dominant_link_count": 0,
+      "circle_dominant_link_count": 2,
+      "orthogonal_edge_link_count": 2,
+      "diagonal_edge_link_count": 0,
+      "mean_edge_normal_angle": 90.0,
+      "mean_shared_edge_length_rel": 0.520903,
+      "mean_circle_radius": 22.550157,
+      "area_rel_mean": 0.348698,
+      "area_rel_median": 1.085484,
+      "area_rel_to_largest_neighbor": 0.086729,
+      "mean_neighbor_angle": 90.0,
+      "min_neighbor_angle": 90.0,
+      "max_neighbor_angle": 90.0,
+      "label_name": "background",
+      "feature_instance_id": -1,
+      "auto_label_name": "background",
+      "auto_score": 8.5,
+      "auto_reasons": [
+        "边界环数量>=2",
+        "存在内环",
+        "邻接面数量>=2",
+        "邻接关系里出现圆边",
+        "与邻居近似正交，像孔壁连接端面",
+        "修正：非孔传播平面不保留为 hole"
+      ],
+      "all_scores": {
+        "hole": 8.5,
+        "fillet": 0.5,
+        "chamfer": 2.5
+      },
+      "note": "auto_seed"
+    },
+    {
+      "face_id": 3,
+      "surface_type": "Plane",
+      "surface_params_raw": {
+        "plane_geometry_normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "plane_normal": [
+          -1.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "area": 5148.987981760272,
+      "boundary_length": 272.7490769288493,
+      "wire_count": 2,
+      "inner_wire_count": 1,
+      "unique_edge_count": 2,
+      "unique_vertex_count": 2,
+      "adjacency_degree": 2,
+      "sample_point": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sample_normal": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "neighbor_surface_counter": {
+        "Cone": 1,
+        "Cylinder": 1
+      },
+      "line_link_count": 0.0,
+      "circle_link_count": 2.0,
+      "line_dominant_link_count": 0,
+      "circle_dominant_link_count": 2,
+      "orthogonal_edge_link_count": 1,
+      "diagonal_edge_link_count": 1,
+      "mean_edge_normal_angle": 67.5,
+      "mean_shared_edge_length_rel": 0.501373,
+      "mean_circle_radius": 21.704682,
+      "area_rel_mean": 0.321237,
+      "area_rel_median": 1.0,
+      "area_rel_to_largest_neighbor": 1.186689,
+      "mean_neighbor_angle": 67.5,
+      "min_neighbor_angle": 45.0,
+      "max_neighbor_angle": 90.0,
+      "label_name": "background",
+      "feature_instance_id": -1,
+      "auto_label_name": "background",
+      "auto_score": 5.0,
+      "auto_reasons": [
+        "边界环数量>=2",
+        "存在内环",
+        "邻接面数量>=2",
+        "邻接关系里出现圆边",
+        "与邻居面积接近且无平面邻居，不像孔侧壁",
+        "修正：非孔传播平面不保留为 hole"
+      ],
+      "all_scores": {
+        "hole": 5.0,
+        "fillet": 4.0,
+        "chamfer": 5.0
+      },
+      "note": "auto_seed"
+    },
+    {
+      "face_id": 4,
+      "surface_type": "Cylinder",
+      "surface_params_raw": {
+        "radius": 2.826568590058,
+        "axis_geometry_direction": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "axis_direction": [
+          -1.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "area": 4338.953098596289,
+      "boundary_length": 524.1445632948955,
+      "wire_count": 1,
+      "inner_wire_count": 0,
+      "unique_edge_count": 3,
+      "unique_vertex_count": 2,
+      "adjacency_degree": 2,
+      "sample_point": [
+        122.15621370633,
+        5.845996982559336e-13,
+        -2.826568590058
+      ],
+      "sample_normal": [
+        -0.0,
+        -2.0682310711021444e-13,
+        1.0
+      ],
+      "neighbor_surface_counter": {
+        "Plane": 2
+      },
+      "line_link_count": 0.0,
+      "circle_link_count": 2.0,
+      "line_dominant_link_count": 0,
+      "circle_dominant_link_count": 2,
+      "orthogonal_edge_link_count": 2,
+      "diagonal_edge_link_count": 0,
+      "mean_edge_normal_angle": 90.0,
+      "mean_shared_edge_length_rel": 0.065293,
+      "mean_circle_radius": 2.826569,
+      "area_rel_mean": 0.2707,
+      "area_rel_median": 0.842681,
+      "area_rel_to_largest_neighbor": 0.776318,
+      "mean_neighbor_angle": 90.0,
+      "min_neighbor_angle": 90.0,
+      "max_neighbor_angle": 90.0,
+      "label_name": "hole",
+      "feature_instance_id": 1,
+      "auto_label_name": "hole",
+      "auto_score": 10.5,
+      "auto_reasons": [
+        "圆柱面",
+        "邻接面数量>=2",
+        "邻居中有平面",
+        "邻接关系里出现圆边",
+        "共享边由圆边主导，像孔侧壁两端",
+        "只连接两个平面，像孔侧壁",
+        "与邻居近似正交，像孔壁连接端面"
+      ],
+      "all_scores": {
+        "hole": 10.5,
+        "fillet": 2.0,
+        "chamfer": 0.0
+      },
+      "note": "auto_seed"
+    }
+  ]
+}
